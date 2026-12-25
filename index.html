@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Logistic Group | لوجيستكس جروب — التخليص الجمركي واللوجستيات</title>
+  <title>Logistic Group | لوجيستكس جروب — Bridging Continents, Delivering Excellence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -13,22 +13,25 @@
       --navy-2: #112240;
       --gold: #c99a2e;
       --gold-light: #e5be5a;
-      --bg: #f4f6f9;
+      --bg: #eef2f6;
       --card: #ffffff;
       --text: #142033;
-      --muted: #526075;
-      --border: #dfe5ee;
-      --radius: 16px;
-      --shadow: 0 10px 30px rgba(10, 25, 47, 0.08);
+      --muted: #4b5a70;
+      --border: #d9e1ec;
+      --radius: 18px;
+      --shadow: 0 14px 34px rgba(10, 25, 47, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Cairo', sans-serif;
-      background: var(--bg);
+      background:
+        linear-gradient(180deg, rgba(238, 242, 246, 0.94), rgba(238, 242, 246, 0.97)),
+        url('assets/port-containers.jpg') center/cover fixed;
       color: var(--text);
-      line-height: 1.75;
+      line-height: 1.78;
     }
 
     .container {
@@ -36,20 +39,14 @@
       margin: 0 auto;
     }
 
-    /* الهيدر والهوية */
+    /* الهيدر والهوية مع خلفية صور البورتوفوليو */
     header {
       position: relative;
       background:
-        linear-gradient(135deg, rgba(10, 25, 47, 0.94), rgba(17, 34, 64, 0.92)),
-        repeating-linear-gradient(
-          -45deg,
-          rgba(201, 154, 46, 0.06) 0px,
-          rgba(201, 154, 46, 0.06) 2px,
-          transparent 2px,
-          transparent 18px
-        );
+        linear-gradient(125deg, rgba(10, 25, 47, 0.92), rgba(17, 34, 64, 0.86)),
+        url('assets/port-containers.jpg') center/cover no-repeat;
       color: #fff;
-      padding: 28px 0 64px;
+      padding: 28px 0 68px;
       border-bottom: 4px solid var(--gold);
       overflow: hidden;
     }
@@ -63,7 +60,6 @@
       margin-bottom: 36px;
     }
 
-    /* مكان اللوجو بنفس الشكل والاسم والألوان */
     .brand {
       display: flex;
       align-items: center;
@@ -73,8 +69,8 @@
     }
 
     .logo-slot {
-      width: 78px;
-      height: 78px;
+      width: 80px;
+      height: 80px;
       border-radius: 50%;
       background: #f3f4f6;
       border: 3px solid var(--gold);
@@ -92,19 +88,18 @@
     }
 
     .brand-title {
-      font-size: 1.45rem;
+      font-size: 1.48rem;
       font-weight: 800;
-      letter-spacing: 0.3px;
     }
 
     .brand-sub {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--gold-light);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.4fr 0.9fr;
+      grid-template-columns: 1.35fr 0.95fr;
       gap: 28px;
       align-items: center;
     }
@@ -112,13 +107,13 @@
     .hero h1 {
       font-size: clamp(1.7rem, 3.2vw, 2.55rem);
       font-weight: 800;
-      line-height: 1.3;
+      line-height: 1.28;
       margin-bottom: 14px;
     }
 
     .hero p {
-      color: #dce4f0;
-      font-size: 1.05rem;
+      color: #e4ebf5;
+      font-size: 1.04rem;
       margin-bottom: 22px;
     }
 
@@ -129,46 +124,67 @@
     }
 
     .badge {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(229, 190, 90, 0.45);
+      background: rgba(10, 25, 47, 0.72);
+      border: 1px solid rgba(229, 190, 90, 0.6);
       color: var(--gold-light);
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    /* خلفية بصرية مستوحاة من البورتوفوليو (موانئ/حاويات/شاحنات) */
     .portfolio-visual {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(201, 154, 46, 0.35);
+      background: rgba(10, 25, 47, 0.76);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(201, 154, 46, 0.45);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
     .visual-tile {
-      background: var(--navy-2);
-      border-right: 4px solid var(--gold);
+      position: relative;
+      min-height: 112px;
       border-radius: 12px;
       padding: 14px;
+      border-right: 4px solid var(--gold);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: var(--navy-2);
+    }
+
+    .visual-tile.img-sea {
+      background: linear-gradient(180deg, rgba(10, 25, 47, 0.35), rgba(10, 25, 47, 0.92)), url('assets/cargo-ship.jpg') center/cover;
+    }
+
+    .visual-tile.img-land {
+      background: linear-gradient(180deg, rgba(10, 25, 47, 0.35), rgba(10, 25, 47, 0.92)), url('assets/truck-container.jpg') center/cover;
+    }
+
+    .visual-tile.img-inspect {
+      background: linear-gradient(180deg, rgba(10, 25, 47, 0.35), rgba(10, 25, 47, 0.92)), url('assets/inspector-warehouse.jpg') center/cover;
+    }
+
+    .visual-tile.img-port {
+      background: linear-gradient(180deg, rgba(10, 25, 47, 0.35), rgba(10, 25, 47, 0.92)), url('assets/port-containers.jpg') center/cover;
     }
 
     .visual-tile strong {
-      display: block;
       color: var(--gold-light);
       font-size: 1rem;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .visual-tile span {
-      font-size: 0.85rem;
-      color: #d6dfed;
+      font-size: 0.83rem;
+      color: #eef3fa;
     }
 
-    /* الأقسام */
+    /* الأقسام ذات الخلفيات الصورية */
     main {
       padding: 36px 0 64px;
       display: flex;
@@ -177,12 +193,39 @@
     }
 
     .section-card {
+      position: relative;
       background: var(--card);
       border-radius: var(--radius);
       border: 1px solid var(--border);
       border-top: 5px solid var(--gold);
       padding: 28px;
       box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .bg-photo-section {
+      color: #fff;
+      border-color: rgba(201, 154, 46, 0.45);
+    }
+
+    .bg-photo-section.about-bg {
+      background: linear-gradient(120deg, rgba(10, 25, 47, 0.92), rgba(17, 34, 64, 0.86)), url('assets/inspector-warehouse.jpg') center/cover;
+    }
+
+    .bg-photo-section.roadmap-bg {
+      background: linear-gradient(120deg, rgba(10, 25, 47, 0.93), rgba(17, 34, 64, 0.88)), url('assets/cargo-ship.jpg') center/cover;
+    }
+
+    .bg-photo-section .section-head {
+      border-bottom-color: rgba(229, 190, 90, 0.35);
+    }
+
+    .bg-photo-section .section-head h2 {
+      color: var(--gold-light);
+    }
+
+    .bg-photo-section p {
+      color: #e6edf7;
     }
 
     .section-head {
@@ -196,7 +239,7 @@
     }
 
     .section-head h2 {
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 800;
       color: var(--navy);
     }
@@ -213,8 +256,34 @@
       gap: 18px;
     }
 
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .phase-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(229, 190, 90, 0.35);
+      border-top: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .phase-card h3 {
+      color: var(--gold-light);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .phase-card ul {
+      padding-right: 18px;
+      color: #e4ebf5;
+      font-size: 0.92rem;
+    }
+
     .sub-card {
-      background: #fbfcfe;
+      background: rgba(251, 252, 254, 0.97);
       border: 1px solid var(--border);
       border-top: 4px solid var(--gold);
       border-radius: 14px;
@@ -222,16 +291,35 @@
       position: relative;
     }
 
+    .sub-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      border: 1.5px solid var(--gold);
+    }
+
     .sub-card h3 {
       color: var(--navy);
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 800;
-      margin-bottom: 8px;
     }
 
     .sub-card p {
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
     .num-badge {
@@ -265,7 +353,7 @@
 
     .quote-box {
       margin-top: 14px;
-      background: #0a192f;
+      background: var(--navy);
       color: var(--gold-light);
       padding: 12px 16px;
       border-radius: 10px;
@@ -273,74 +361,86 @@
       font-size: 0.95rem;
     }
 
-    /* التواصل المباشر: السطر الأول كحلي - ذهبي - كحلي - ذهبي */
-    .contact-row-1 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .contact-row-2 {
+    .quick-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
+      margin-top: 20px;
     }
+
+    /* التواصل المباشر: السطر الأول كحلي - ذهبي - كحلي - ذهبي */
+    .contact-row-1,
+    .contact-row-2 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .contact-row-1 { margin-bottom: 12px; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 18px;
+      padding: 12px 14px;
       border-radius: 12px;
       font-weight: 700;
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
+    .contact-row-1 .btn,
+    .contact-row-2 .btn {
+      width: 100%;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .btn:hover { transform: translateY(-2px); opacity: 0.95; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
 
-    .btn-navy {
-      background: var(--navy);
+    footer {
+      background: linear-gradient(125deg, rgba(10, 25, 47, 0.96), rgba(17, 34, 64, 0.96)), url('assets/truck-container.jpg') center/cover;
       color: #fff;
+      text-align: center;
+      padding: 28px 16px;
+      border-top: 4px solid var(--gold);
+      margin-top: 12px;
     }
 
-    .btn-gold {
-      background: var(--gold);
-      color: var(--navy);
-    }
+    footer p { color: var(--gold-light); font-weight: 700; }
+    footer span { color: #dce4f0; font-size: 0.92rem; }
 
-    .btn-outline {
-      background: #fff;
-      color: var(--navy);
-      border: 1.5px solid var(--navy);
+    @media (max-width: 1024px) {
+      .contact-row-1, .contact-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; }
-      .contact-row-1 { grid-template-columns: repeat(2, 1fr); }
     }
-
-    @media (max-width: 540px) {
-      .contact-row-1 { grid-template-columns: 1fr; }
+    @media (max-width: 560px) {
+      .contact-row-1, .contact-row-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body>
+<body id="top">
 
   <header>
     <div class="container">
       <div class="topbar">
         <a class="brand" href="#top">
-          <!-- ضع مسار ملف اللوجو الأصلي هنا بنفس الشكل والاسم والألوان -->
           <div class="logo-slot">
             <img src="assets/logistic-group-logo.png" alt="Logistic Group Logo" />
           </div>
           <div>
             <div class="brand-title">Logistic Group | لوجيستكس جروب</div>
-            <div class="brand-sub">هندسة التخليص الجمركي وإدارة سلاسل الإمداد</div>
+            <div class="brand-sub">Bridging Continents, Delivering Excellence</div>
           </div>
         </a>
       </div>
@@ -349,8 +449,9 @@
         <div class="hero">
           <h1>حلول جمركية ولوجستية متكاملة تحمي شحنتك وتختصر الزمن</h1>
           <p>
-            خبرة تتجاوز 13 عاماً في إدارة عمليات الاستيراد والتصدير والتخليص الجمركي في مصر،
-            مع مطابقة صارمة للقوانين وتقليل تكاليف الأرضيات والغرامات.
+            مجموعة مصرية متخصصة في الاستشارات الجمركية وإدارة الاستيراد والتصدير من بلد المورد عبر الشحن
+            البحري والجوي والبري، مع التخليص الجمركي واستخراج الموافقات والمتابعة الكاملة قبل وأثناء وبعد
+            الشحن وحتى التسليم الآمن لمخازن المستورد.
           </p>
           <div class="hero-badges">
             <span class="badge">ACID &amp; CargoX</span>
@@ -360,19 +461,19 @@
         </div>
 
         <div class="portfolio-visual" aria-label="ملامح البورتوفوليو">
-          <div class="visual-tile">
+          <div class="visual-tile img-port">
             <strong>موانئ بحرية</strong>
             <span>الإسكندرية، الدخيلة، أبو قير، السخنة، دمياط، بورسعيد</span>
           </div>
-          <div class="visual-tile">
+          <div class="visual-tile img-land">
             <strong>مناطق وموانئ</strong>
             <span>العامرية الحرة، الموانئ الجافة، الموانئ الجوية</span>
           </div>
-          <div class="visual-tile">
+          <div class="visual-tile img-inspect">
             <strong>حوكمة المستندات</strong>
             <span>تطابق الفاتورة والبوليصة والبنود قبل الشحن</span>
           </div>
-          <div class="visual-tile">
+          <div class="visual-tile img-sea">
             <strong>حماية رأس المال</strong>
             <span>تجنب الغرامات والرفض الرقابي والأرضيات</span>
           </div>
@@ -383,10 +484,10 @@
 
   <main class="container">
 
-    <!-- نبذة تعريفية -->
-    <section class="section-card" id="about">
+    <!-- نبذة تعريفية بخلفية صورة من البورتوفوليو -->
+    <section class="section-card bg-photo-section about-bg" id="about">
       <div class="section-head">
-        <h2>نبذة تعريفية</h2>
+        <h2>نبذة تعريفية — Who We Are</h2>
       </div>
       <p>
         نقود عمليات الاستيراد والتصدير والتخليص الجمركي في مصر منذ أكثر من 13 عاماً بأسلوب هندسي وتنظيمي
@@ -442,7 +543,10 @@
       <div class="grid-3">
         <div class="sub-card">
           <span class="num-badge">01</span>
-          <h3>التدقيق المسبق والتصنيف</h3>
+          <div class="sub-card-head">
+            <span class="card-icon">🛡️</span>
+            <h3>التدقيق المسبق والتصنيف</h3>
+          </div>
           <p>
             مراجعة البنود الجمركية (HS) وتقدير الرسوم والمخاطر قبل إصدار الاعتماد أو الشحن، وذلك لتحديد البند
             المناسب للسلعة المستوردة وما يترتب عليها من عروض رقابية ووصف صحيح وشامل وتحديد أفضلية الإعفاء إذا
@@ -455,7 +559,10 @@
 
         <div class="sub-card">
           <span class="num-badge">02</span>
-          <h3>المنظومات الإلكترونية</h3>
+          <div class="sub-card-head">
+            <span class="card-icon">💻</span>
+            <h3>المنظومات الإلكترونية</h3>
+          </div>
           <p>
             متابعة تسجيل ACID، رفع ومطابقة مستندات CargoX، توحيد بيانات البوليصة والفاتورة، مع إضافة تحليل
             كامل بأدواتنا المبتكرة لإدارة المخاطر من بداية الطلب وحتى التخزين.
@@ -464,7 +571,10 @@
 
         <div class="sub-card">
           <span class="num-badge">03</span>
-          <h3>الموافقات الرقابية</h3>
+          <div class="sub-card-head">
+            <span class="card-icon">✅</span>
+            <h3>الموافقات الرقابية</h3>
+          </div>
           <p>
             التنسيق الكامل مع جهات الفحص الرقابية والمعاينة وما يلزمها من موافقات مسبقة كلا حسب الصنف والنوع
             والاستخدام.
@@ -473,7 +583,10 @@
 
         <div class="sub-card">
           <span class="num-badge">04</span>
-          <h3>الشحن والمناطق الحرة</h3>
+          <div class="sub-card-head">
+            <span class="card-icon">🚢</span>
+            <h3>الشحن والمناطق الحرة</h3>
+          </div>
           <p>
             تنسيق الشحن البحري والجوي والبري الدولي والعابر والبري الداخلي في بلد التصدير وكذلك البري الداخلي
             في بلد الاستيراد.
@@ -482,7 +595,10 @@
 
         <div class="sub-card">
           <span class="num-badge">05</span>
-          <h3>التنسيق المسبق مع المستورد والمصدر</h3>
+          <div class="sub-card-head">
+            <span class="card-icon">📦</span>
+            <h3>التنسيق المسبق مع المستورد والمصدر</h3>
+          </div>
           <p>
             تحديد آلية التنسيق مع المستورد بداية من طلب الشحنة وتنسيق المستندات اللازمة وكيفية ترتيبها داخل
             الحاوية وتنظيمها للتمكين أثناء الإجراءات دون إتلاف الشحنة، ومراجعة المستندات وآلية الشحن المناسبة
@@ -492,7 +608,10 @@
 
         <div class="sub-card">
           <span class="num-badge">06</span>
-          <h3>المعدات والملفات الخاصة</h3>
+          <div class="sub-card-head">
+            <span class="card-icon">🚜</span>
+            <h3>المعدات والملفات الخاصة</h3>
+          </div>
           <p>
             إدارة تخليص المعدات الثقيلة، الجرارات، اللوادر، خطوط الإنتاج، السيارات، والأمتعة الشخصية.
           </p>
@@ -500,7 +619,10 @@
 
         <div class="sub-card">
           <span class="num-badge">07</span>
-          <h3>التقارير وتقفيل الملف</h3>
+          <div class="sub-card-head">
+            <span class="card-icon">📑</span>
+            <h3>التقارير وتقفيل الملف</h3>
+          </div>
           <p>
             سجل واضح بالمصروفات الفعلية، الملاحظات الجمركية، وأرشيف المستندات للمراجعة المالية.
           </p>
@@ -508,14 +630,68 @@
 
         <div class="sub-card">
           <span class="num-badge">08</span>
-          <h3>الجهات الرقابية</h3>
+          <div class="sub-card-head">
+            <span class="card-icon">🏛️</span>
+            <h3>الجهات الرقابية</h3>
+          </div>
           <p>متطلبات جهات الفحص وما يلزمها.</p>
         </div>
 
         <div class="sub-card">
           <span class="num-badge">15</span>
-          <h3>المتابعة والتنسيق</h3>
+          <div class="sub-card-head">
+            <span class="card-icon">🚚</span>
+            <h3>المتابعة والتنسيق</h3>
+          </div>
           <p>متابعة الشهادات والمستندات الخاصة بالشحن البري والبحري المشترك.</p>
+        </div>
+      </div>
+
+      <div class="quick-nav">
+        <a class="btn btn-navy" href="#roadmap">🗺️ خارطة العمليات</a>
+        <a class="btn btn-navy" href="#reference">📚 الانتقال إلى السجل المرجعي للبنود</a>
+        <a class="btn btn-gold" href="#contact">📞 التواصل المباشر</a>
+        <a class="btn btn-outline" href="#top">⬆️ العودة للأعلى</a>
+      </div>
+    </section>
+
+    <!-- خارطة العمليات الاستراتيجية من البورتوفوليو -->
+    <section class="section-card bg-photo-section roadmap-bg" id="roadmap">
+      <div class="section-head">
+        <h2>🗺️ خارطة العمليات الاستراتيجية — Strategic Operations Roadmap</h2>
+      </div>
+      <div class="grid-4">
+        <div class="phase-card">
+          <h3>Phase 1: الاستشارات الجمركية</h3>
+          <ul>
+            <li>الالتزام التنظيمي والرقابي</li>
+            <li>مراجعة المستندات والتصنيف</li>
+            <li>تقدير الرسوم والتعريفة</li>
+          </ul>
+        </div>
+        <div class="phase-card">
+          <h3>Phase 2: الاستلام والشحن</h3>
+          <ul>
+            <li>جدولة استلام الشحنة</li>
+            <li>تنسيق النقل الدولي والمحلي</li>
+            <li>تتبع ومراقبة لحظية</li>
+          </ul>
+        </div>
+        <div class="phase-card">
+          <h3>Phase 3: التخليص الجمركي</h3>
+          <ul>
+            <li>إجراءات الفحص والمعاينة</li>
+            <li>إنهاء الإفراج الجمركي</li>
+            <li>التحقق النهائي من المطابقة</li>
+          </ul>
+        </div>
+        <div class="phase-card">
+          <h3>Phase 4: التسليم الآمن</h3>
+          <ul>
+            <li>النقل للوجهة النهائية</li>
+            <li>إثبات الاستلام وتقفيل الملف</li>
+            <li>تأكيد العميل والدعم الفني</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -528,6 +704,10 @@
       <p>
         ربط العملاء بمراجع فنية موثقة ومحدثة لتقليل الخلافات التفسيرية وحماية رأس المال من أخطاء التصنيف أو نقص البيانات.
       </p>
+      <div class="quick-nav">
+        <a class="btn btn-gold" href="#contact">📞 التواصل المباشر</a>
+        <a class="btn btn-outline" href="#top">⬆️ العودة للأعلى</a>
+      </div>
     </section>
 
     <!-- التواصل المباشر (السطر الأول: كحلي - ذهبي - كحلي - ذهبي) -->
@@ -538,5 +718,25 @@
 
       <div class="contact-row-1">
         <a class="btn btn-navy" href="tel:+201225670894">📞 اتصال (1): +201225670894</a>
-        <a class="btn btn-gold" href="https://wa.me/201225670894" target="_blank" rel="noopener">💬 واتساب (1): +201225670894</a>
-        <a class="btn btn-navy" href="tel:+201094038730">📞 اتصال (2): +20109
+        <a class="btn btn-gold" href="https://wa.me/201225670894" target="_blank" rel="noopener noreferrer">💬 واتساب (1): +201225670894</a>
+        <a class="btn btn-navy" href="tel:+201094038730">📞 اتصال (2): +201094038730</a>
+        <a class="btn btn-gold" href="https://wa.me/201094038730" target="_blank" rel="noopener noreferrer">💬 واتساب (2): +201094038730</a>
+      </div>
+
+      <div class="contact-row-2">
+        <a class="btn btn-outline" href="mailto:emad@logisticscaptain.com">✉️ البريد: emad@logisticscaptain.com</a>
+        <a class="btn btn-outline" href="https://www.facebook.com/share/1AR8D8JU2n/" target="_blank" rel="noopener noreferrer">🌐 صفحة فيسبوك</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/emad-mousaa-232268138" target="_blank" rel="noopener noreferrer">💼 لينكدإن</a>
+        <a class="btn btn-outline" href="https://t.me/tarrifabot" target="_blank" rel="noopener noreferrer">🤖 البوت (مستخدم)</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Logistics Group | لوجيستكس جروب — Alexandria, Egypt</p>
+    <span>Bridging Continents, Delivering Excellence • emad@logisticscaptain.com</span>
+  </footer>
+
+</body>
+</html>
