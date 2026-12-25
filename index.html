@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كابتن عماد | مستشار لوجستي وتخليص جمركي في مصر</title>
+  <meta name="description" content="كابتن عماد - 13 عاماً خبرة في التخليص الجمركي، منظومة نافذة ACID، CargoX، الشحن من تركيا ومصر، وموافقات الجهات الرقابية عبر موانئ الإسكندرية والدخيلة وأبو قير." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Cairo', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Navbar -->
+  <header class="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center font-extrabold text-lg">
+          LC
+        </div>
+        <div>
+          <div class="font-extrabold text-slate-900 leading-tight">كابتن عماد</div>
+          <div class="text-xs text-slate-500 font-semibold">Logistics Group - Egypt</div>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-700">
+        <a href="#services" class="hover:text-amber-600 transition">الخدمات</a>
+        <a href="#bot" class="hover:text-amber-600 transition">أدوات البحث (@tarrifabot)</a>
+        <a href="#how" class="hover:text-amber-600 transition">كيف نعمل</a>
+        <a href="#rfq" class="hover:text-amber-600 transition">اطلب عرض سعر</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="https://t.me/tarrifabot" target="_blank" rel="noopener"
+           class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold bg-sky-50 text-sky-700 hover:bg-sky-100 transition">
+          بوت تليجرام
+        </a>
+        <a href="#rfq"
+           class="inline-flex items-center px-4 py-2 rounded-lg text-sm font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 transition">
+          اطلب استشارة
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800 text-white py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-400/30">
+          خبرة ميدانية تتجاوز 13 عاماً في الموانئ المصرية
+        </span>
+        <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
+          مستشارك اللوجستي والجمركي في مصر.. من التعاقد حتى خروج الشحنة
+        </h1>
+        <p class="text-slate-300 text-base md:text-lg leading-relaxed max-w-2xl">
+          ندير لك عمليات التخليص الجمركي، تسجيل <strong class="text-white">ACID</strong> ومراجعة <strong class="text-white">CargoX</strong>، الشحن بين تركيا ومصر، وإنهاء موافقات الجهات الرقابية عبر موانئ الإسكندرية، الدخيلة، أبو قير، مرغم، يوني فريت، والمنطقة الحرة بالعامرية.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#rfq"
+             class="px-6 py-3 rounded-xl bg-amber-500 text-slate-950 font-bold hover:bg-amber-400 transition">
+            ابدأ استشارة / عرض سعر
+          </a>
+          <a href="https://t.me/tarrifabot" target="_blank" rel="noopener"
+             class="px-6 py-3 rounded-xl bg-white/10 text-white font-bold border border-white/20 hover:bg-white/20 transition">
+            افتح @tarrifabot الآن
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Bot Search Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-white text-slate-900 rounded-2xl p-6 shadow-2xl border border-slate-100">
+          <h2 class="text-lg font-extrabold mb-1">بحث سريع عبر @tarrifabot</h2>
+          <p class="text-xs text-slate-500 mb-4">اكتب بند تعريفة (HS Code) أو نوع استعلامك وسيتم تحويلك مباشرة للبوت</p>
+          <form onsubmit="openBotSearch(event)" class="space-y-3">
+            <input id="botQuery" type="text" placeholder="مثال: 030244 أو ACID أو توكيل ملاحي"
+                   class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm" />
+            <button type="submit"
+                    class="w-full py-3 rounded-xl bg-slate-900 text-white font-bold hover:bg-slate-800 transition text-sm">
+              ابحث في البوت الآن
+            </button>
+          </form>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <a href="https://t.me/tarrifabot?start=hs" target="_blank" rel="noopener"
+               class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold">بنود التعريفة HS</a>
+            <a href="https://t.me/tarrifabot?start=acid" target="_blank" rel="noopener"
+               class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold">استشارة ACID</a>
+            <a href="https://t.me/tarrifabot?start=tax" target="_blank" rel="noopener"
+               class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold">أرقام التسجيل الضريبي</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authority Bar -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 text-center">
+        <div class="text-2xl md:text-3xl font-extrabold text-slate-900">13+</div>
+        <div class="text-xs md:text-sm text-slate-600 font-semibold mt-1">سنة خبرة ميدانية</div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 text-center">
+        <div class="text-2xl md:text-3xl font-extrabold text-slate-900">47,000+</div>
+        <div class="text-xs md:text-sm text-slate-600 font-semibold mt-1">شركة في قاعدة بيانات البوت</div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 text-center">
+        <div class="text-2xl md:text-3xl font-extrabold text-slate-900">6+</div>
+        <div class="text-xs md:text-sm text-slate-600 font-semibold mt-1">موانئ ومخازن ومناطق حرة</div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 text-center">
+        <div class="text-2xl md:text-3xl font-extrabold text-slate-900">5+</div>
+        <div class="text-xs md:text-sm text-slate-600 font-semibold mt-1">جهات رقابية وموافقات مسبقة</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900">خدماتنا من الألف للياء</h2>
+      <p class="text-slate-600 mt-3">حلول تخليص ولوجستيات متكاملة تقلل زمن الإفراج وتمنع غرامات الأرضيات والـ Demurrage</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 hover:shadow-lg transition">
+        <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold mb-4">01</div>
+        <h3 class="font-extrabold text-lg mb-2">التخليص الجمركي والرقابي</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+          إضافات الأعلاف، الكيماويات، الأدوية واللقاحات البشرية والبيطرية، خطوط الإنتاج، المعدات الثقيلة والسيارات.
+        </p>
+        <a href="https://t.me/tarrifabot?start=service_clearance" target="_blank" rel="noopener" class="text-sm font-bold text-amber-600 hover:underline">
+          اطلب قائمة المستندات ←
+        </a>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 hover:shadow-lg transition">
+        <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-extrabold mb-4">02</div>
+        <h3 class="font-extrabold text-lg mb-2">منظومة نافذة وCargoX</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+          تسجيل ACID، مطابقة الفواتير والشهادات قبل الشحن، ورفع ومراجعة مستندات CargoX لتفادي أي رفض.
+        </p>
+        <a href="https://t.me/tarrifabot?start=service_acid" target="_blank" rel="noopener" class="text-sm font-bold text-sky-700 hover:underline">
+          ابدأ مراجعة ACID ←
+        </a>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 hover:shadow-lg transition">
+        <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold mb-4">03</div>
+        <h3 class="font-extrabold text-lg mb-2">الشحن الدولي وخط تركيا</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+          تنسيق الشحن بين تركيا ومصر، متابعة التوكيلات الملاحية، واختيار أفضل خطوط السير وزمن الترانزيت.
+        </p>
+        <a href="https://t.me/tarrifabot?start=service_freight" target="_blank" rel="noopener" class="text-sm font-bold text-emerald-700 hover:underline">
+          استفسر عن الخطوط ←
+        </a>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 hover:shadow-lg transition">
+        <div class="w-11 h-11 rounded-xl bg-slate-200 text-slate-800 flex items-center justify-center font-extrabold mb-4">04</div>
+        <h3 class="font-extrabold text-lg mb-2">الاستشارات والتمثيل التجاري</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+          دراسة تكلفة الوصول (Landed Cost)، مراجعة شروط CIF، والتواصل مع الجهات الرقابية قبل الشحن.
+        </p>
+        <a href="#rfq" class="text-sm font-bold text-slate-800 hover:underline">
+          احجز استشارة ←
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bot Showcase -->
+  <section id="bot" class="bg-slate-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-5">
+        <span class="text-amber-400 text-sm font-bold">متاح 24/7 على تليجرام</span>
+        <h2 class="text-2xl md:text-4xl font-extrabold">بوت كابتن عماد للجمارك والشحن (@tarrifabot)</h2>
+        <p class="text-slate-300 leading-relaxed">
+          أداة عملية مصممة للمستوردين والمصدرين والمستخلصين، تمنحك وصولاً فورياً إلى:
+        </p>
+        <ul class="space-y-2 text-sm text-slate-200">
+          <li>• البحث في أكثر من 47,000 رقم تسجيل ضريبي للشركات.</li>
+          <li>• بنود التعريفة الجمركية (HS Codes) وأكواد GPC.</li>
+          <li>• بيانات التوكيلات الملاحية، الموانئ، وخطوط السير.</li>
+        </ul>
+        <a href="https://t.me/tarrifabot" target="_blank" rel="noopener"
+           class="inline-flex items-center px-6 py-3 rounded-xl bg-sky-500 text-white font-bold hover:bg-sky-400 transition">
+          افتح @tarrifabot على تليجرام
+        </a>
+      </div>
+
+      <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+          <div class="font-bold">@tarrifabot</div>
+          <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">متصل الآن</span>
+        </div>
+        <div class="bg-slate-700/70 rounded-xl p-3 text-sm w-4/5">
+          030244
+        </div>
+        <div class="bg-sky-900/50 border border-sky-700/50 rounded-xl p-4 text-sm space-y-1 mr-auto w-11/12">
+          <div class="font-bold text-sky-300">نتيجة البحث السريع</div>
+          <div>تم العثور على البند الجمركي والمستندات الرقابية المرتبطة به. يمكنك المتابعة داخل البوت أو طلب استشارة تخليص مباشرة.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <h2 class="text-2xl md:text-3xl font-extrabold text-center mb-12">كيف نعمل معك؟</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200">
+        <div class="text-amber-600 font-extrabold text-sm mb-2">الخطوة 1</div>
+        <h3 class="font-bold text-lg mb-2">أرسل تفاصيل شحنتك</h3>
+        <p class="text-sm text-slate-600">حدد نوع البضاعة والميناء عبر النموذج أدناه أو عبر بوت تليجرام.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-slate-200">
+        <div class="text-amber-600 font-extrabold text-sm mb-2">الخطوة 2</div>
+        <h3 class="font-bold text-lg mb-2">مراجعة الرقابات والتكلفة</h3>
+        <p class="text-sm text-slate-600">نراجع الجهات الرقابية المطلوبة ومستندات ACID وCargoX قبل الشحن.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-slate-200">
+        <div class="text-amber-600 font-extrabold text-sm mb-2">الخطوة 3</div>
+        <h3 class="font-bold text-lg mb-2">تخليص حتى التسليم</h3>
+        <p class="text-sm text-slate-600">يتولى فريق Logistics Group إنهاء الإجراءات داخل الميناء حتى خروج الشحنة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RFQ Form -->
+  <section id="rfq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <div class="bg-amber-500 rounded-3xl p-8 md:p-10 shadow-xl">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-950 mb-2">اطلب عرض سعر أو استشارة سريعة</h2>
+      <p class="text-slate-900/80 text-sm mb-6">اكتب تفاصيل شحنتك وسيتم فتح رسالة جاهزة لك لإرسالها مباشرة عبر تليجرام.</p>
+      <form onsubmit="sendRfq(event)" class="grid md:grid-cols-3 gap-4">
+        <input id="cargoType" type="text" required placeholder="نوع البضاعة (مثال: إضافات أعلاف)"
+               class="px-4 py-3 rounded-xl bg-white text-slate-900 text-sm focus:outline-none" />
+        <input id="portName" type="text" required placeholder="الميناء (مثال: الإسكندرية / الدخيلة)"
+               class="px-4 py-3 rounded-xl bg-white text-slate-900 text-sm focus:outline-none" />
+        <input id="contactInfo" type="text" required placeholder="رقم الواتساب أو الإيميل"
+               class="px-4 py-3 rounded-xl bg-white text-slate-900 text-sm focus:outline-none" />
+        <button type="submit"
+                class="md:col-span-3 py-3.5 rounded-xl bg-slate-950 text-white font-bold hover:bg-slate-800 transition text-sm">
+          أرسل الطلب الآن عبر البوت
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
+      <div>© 2026 كابتن عماد — Logistics Group - Egypt (logisticscaptain.com)</div>
+      <div class="flex items-center gap-4">
+        <a href="https://t.me/tarrifabot" target="_blank" rel="noopener" class="hover:text-slate-900 font-semibold">@tarrifabot</a>
+        <a href="#services" class="hover:text-slate-900">الخدمات</a>
+        <a href="#rfq" class="hover:text-slate-900">تواصل معنا</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function openBotSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('botQuery').value.trim();
+      const url = q
+        ? 'https://t.me/tarrifabot?start=' + encodeURIComponent(q)
+        : 'https://t.me/tarrifabot';
+      window.open(url, '_blank');
+    }
+
+    function sendRfq(e) {
+      e.preventDefault();
+      const cargo = document.getElementById('cargoType').value.trim();
+      const port = document.getElementById('portName').value.trim();
+      const contact = document.getElementById('contactInfo').value.trim();
+      const msg = `طلب عرض سعر جديد:\nالبضاعة: ${cargo}\nالميناء: ${port}\nللتواصل: ${contact}`;
+      window.open('https://t.me/tarrifabot?start=rfq', '_blank');
+      alert('تم تجهيز طلبك! يمكنك لصقه وإرساله داخل البوت:\n\n' + msg);
+    }
+  </script>
+</body>
+</html>
