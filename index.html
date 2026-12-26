@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="حلول جمركية ولوجستية متكاملة في مصر — Logistic Group لوجيستكس جروب" />
+  <meta name="description" content="حلول جمركية ولوجستية متكاملة في مصر — Logistic Group | لوجيستكس جروب" />
   <title>Logistic Group | لوجيستكس جروب — Bridging Continents, Delivering Excellence</title>
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
@@ -15,30 +15,25 @@
       --gold: #c99a2e;
       --gold-light: #e5be5a;
       --bg: #eef2f6;
-      --card: rgba(255, 255, 255, 0.93);
+      --card: rgba(255, 255, 255, 0.94);
       --text: #142033;
       --muted: #4b5a70;
       --border: #d9e1ec;
       --radius: 18px;
-      --shadow: 0 14px 34px rgba(10, 25, 47, 0.16);
+      --shadow: 0 14px 34px rgba(10, 25, 47, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; min-height: 100%; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Cairo', sans-serif;
-      min-height: 100vh;
-      background-color: var(--navy);
-      background-image:
-        linear-gradient(180deg, rgba(238, 242, 246, 0.76), rgba(238, 242, 246, 0.84)),
-        url('assets/port-containers.jpg');
-      background-position: center center;
-      background-size: cover;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
+      background:
+        linear-gradient(180deg, rgba(238, 242, 246, 0.78), rgba(238, 242, 246, 0.84)),
+        url('assets/port-containers.jpg') center/cover fixed no-repeat;
       color: var(--text);
       line-height: 1.78;
+      min-height: 100vh;
     }
 
     .container {
@@ -69,16 +64,16 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       text-decoration: none;
       color: #fff;
     }
 
     .logo-slot {
-      width: 84px;
-      height: 84px;
+      width: 90px;
+      height: 90px;
       border-radius: 50%;
-      background: #f3f4f6;
+      background: #ffffff;
       border: 3px solid var(--gold);
       display: grid;
       place-items: center;
@@ -87,9 +82,9 @@
       flex-shrink: 0;
     }
 
-    .logo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-title { font-size: 1.48rem; font-weight: 800; }
-    .brand-sub { font-size: 0.92rem; color: var(--gold-light); }
+    .logo-slot img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-title { font-size: 1.55rem; font-weight: 800; }
+    .brand-sub { font-size: 0.95rem; color: var(--gold-light); }
 
     .hero-grid {
       display: grid;
@@ -103,7 +98,7 @@
     .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .badge {
-      background: rgba(10, 25, 47, 0.72);
+      background: rgba(10, 25, 47, 0.75);
       border: 1px solid rgba(229, 190, 90, 0.6);
       color: var(--gold-light);
       padding: 6px 14px;
@@ -182,43 +177,33 @@
     .section-subrow p { color: var(--muted); font-size: 0.98rem; }
 
     .bg-photo-section { color: #fff; border-color: rgba(201, 154, 46, 0.45); }
-    .bg-photo-section.about-bg { background: linear-gradient(120deg, rgba(10, 25, 47, 0.78), rgba(17, 34, 64, 0.72)), url('assets/inspector-warehouse.jpg') center/cover; }
-    .bg-photo-section.roadmap-bg { background: linear-gradient(120deg, rgba(10, 25, 47, 0.78), rgba(17, 34, 64, 0.72)), url('assets/cargo-ship.jpg') center/cover; }
+    .bg-photo-section.about-bg { background: linear-gradient(120deg, rgba(10, 25, 47, 0.80), rgba(17, 34, 64, 0.74)), url('assets/inspector-warehouse.jpg') center/cover; }
+    .bg-photo-section.roadmap-bg { background: linear-gradient(120deg, rgba(10, 25, 47, 0.80), rgba(17, 34, 64, 0.74)), url('assets/cargo-ship.jpg') center/cover; }
     .bg-photo-section .section-head { border-bottom-color: rgba(229, 190, 90, 0.45); }
     .bg-photo-section .section-head h2 { color: var(--gold-light); }
     .bg-photo-section p { color: #e6edf7; }
 
-    .about-content {
+    .about-flex {
       display: flex;
-      gap: 22px;
+      gap: 24px;
       align-items: center;
       flex-wrap: wrap;
     }
 
     .captain-photo {
-      width: 185px;
-      height: 225px;
+      width: 190px;
+      height: 220px;
       object-fit: cover;
-      object-position: top center;
       border-radius: 16px;
       border: 3px solid var(--gold);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
       flex-shrink: 0;
     }
 
-    .about-text {
+    .about-flex p {
       flex: 1;
-      min-width: 250px;
-    }
-
-    .coverage-map {
-      width: 100%;
-      height: 175px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-top: 14px;
-      border: 1.5px solid var(--gold);
-      display: block;
+      min-width: 260px;
+      font-size: 1.03rem;
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
@@ -236,7 +221,7 @@
     .phase-card ul { padding-right: 18px; color: #e4ebf5; font-size: 0.92rem; }
 
     .sub-card {
-      background: rgba(255, 255, 255, 0.96);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
@@ -244,7 +229,7 @@
     }
 
     .bot-card {
-      background: rgba(255, 255, 255, 0.96);
+      background: #ffffff;
       border: 1px solid #d6deea;
       border-radius: 18px;
       padding: 18px;
@@ -316,3 +301,112 @@
       place-items: center;
       font-size: 1.05rem;
       flex-shrink: 0;
+      border: 1.5px solid var(--gold);
+    }
+
+    .sub-card h3 { color: var(--navy); font-size: 1.08rem; font-weight: 800; }
+    .sub-card p { color: var(--muted); font-size: 0.95rem; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .chip {
+      background: #eef2f7;
+      color: var(--navy);
+      border: 1px solid #d5dfec;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .quote-box {
+      margin-top: 14px;
+      background: var(--navy);
+color: var(--gold-light);
+padding: 12px 16px;
+border-radius: 10px;
+font-weight: 700;
+font-size: 0.95rem;
+}
+.quick-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.contact-row-1,
+.contact-row-2 {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 12px;
+align-items: stretch;
+}
+.contact-row-1 { margin-bottom: 12px; }
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+padding: 12px 16px;
+border-radius: 12px;
+font-weight: 700;
+text-decoration: none;
+font-size: 0.92rem;
+transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.contact-row-1 .btn,
+.contact-row-2 .btn {
+width: 100%;
+min-width: 0;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+.btn:hover { transform: translateY(-2px); opacity: 0.95; }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-gold { background: var(--gold); color: var(--navy); }
+.btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+.wa-float {
+position: fixed;
+bottom: 20px;
+left: 20px;
+background: #25D366;
+color: #fff;
+padding: 12px 18px;
+border-radius: 50px;
+font-weight: 700;
+text-decoration: none;
+z-index: 999;
+box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+footer {
+background: linear-gradient(125deg, rgba(10, 25, 47, 0.85), rgba(17, 34, 64, 0.85)), url('assets/truck-container.jpg') center/cover no-repeat;
+color: #fff;
+text-align: center;
+padding: 32px 16px;
+border-top: 4px solid var(--gold);
+margin-top: 12px;
+}
+footer .footer-main { color: var(--gold-light); font-weight: 800; font-size: 1.08rem; margin-bottom: 6px; }
+footer .footer-sub { color: #ffffff; font-size: 0.95rem; margin-bottom: 10px; }
+footer .footer-copy { color: #dce4f0; font-size: 0.88rem; border-top: 1px solid rgba(229, 190, 90, 0.3); padding-top: 10px; display: inline-block; }
+@media (max-width: 1120px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1024px) { .contact-row-1, .contact-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+@media (max-width: 620px) { .grid-4, .bot-screens, .contact-row-1, .contact-row-2 { grid-template-columns: 1fr; } }
+
+
+Logistic Group | لوجيستكس جروب
+Bridging Continents, Delivering Excellence
+
+
+حلول جمركية ولوجستية متكاملة تحمي شحنتك وتختصر الزمن
+إدارة الاستيراد والتصدير والتخليص الجمركي في مصر عبر الشحن البحري والجوي والبري حتى التسليم الآمن.
+ACID & CargoX
+حوكمة المستندات
+
+
+
+
+نبذة تعريفية — Who We Are
+
+
+خبرة تتجاوز 13 عاماً في التخليص الجمركي وإدارة سلاسل الإمداد بكافة الموانئ المصرية البحرية والجوية والجافة.
+💬 واتساب مباشر
+Logistic Group | لوجيستكس جروب — Alexandria, Egypt
+Bridging Continents, Delivering Excellence • emad@logisticscaptain.com
+جميع الحقوق والملكية الفكرية محمية بموجب القانون © 2026
