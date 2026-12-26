@@ -3,137 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="حلول جمركية ولوجستية متكاملة في مصر — Logistic Group" />
   <title>Logistic Group | لوجيستكس جروب — Bridging Continents, Delivering Excellence</title>
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
-  <style>
-    :root {
-      --navy: #0a192f; --navy-2: #112240; --gold: #c99a2e; --gold-light: #e5be5a;
-      --bg: #eef2f6; --card: #ffffff; --text: #142033; --muted: #4b5a70;
-      --border: #d9e1ec; --radius: 18px; --shadow: 0 14px 34px rgba(10, 25, 47, 0.12);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Cairo', sans-serif;
-      background: linear-gradient(180deg, rgba(238, 242, 246, 0.94), rgba(238, 242, 246, 0.97)), url('assets/port-containers.jpg') center/cover fixed;
-      color: var(--text); line-height: 1.78;
-    }
-    .container { width: min(1220px, 93%); margin: 0 auto; }
-    header {
-      position: relative;
-      background: linear-gradient(125deg, rgba(10, 25, 47, 0.76), rgba(17, 34, 64, 0.68)), url('assets/port-containers.jpg') center/cover no-repeat;
-      color: #fff; padding: 28px 0 68px; border-bottom: 4px solid var(--gold); overflow: hidden;
-    }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
-    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: #fff; }
-    .logo-slot {
-      width: 80px; height: 80px; border-radius: 50%; background: #f3f4f6; border: 3px solid var(--gold);
-      display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); overflow: hidden; flex-shrink: 0;
-    }
-    .logo-slot img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-title { font-size: 1.48rem; font-weight: 800; }
-    .brand-sub { font-size: 0.92rem; color: var(--gold-light); }
-    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 28px; align-items: center; }
-    .hero h1 { font-size: clamp(1.7rem, 3.2vw, 2.55rem); font-weight: 800; line-height: 1.28; margin-bottom: 14px; }
-    .hero p { color: #e4ebf5; font-size: 1.04rem; margin-bottom: 22px; }
-    .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; }
-    .badge {
-      background: rgba(10, 25, 47, 0.72); border: 1px solid rgba(229, 190, 90, 0.6);
-      color: var(--gold-light); padding: 6px 14px; border-radius: 999px; font-size: 0.9rem; font-weight: 700;
-    }
-    .portfolio-visual {
-      background: rgba(10, 25, 47, 0.76); backdrop-filter: blur(6px);
-      border: 1px solid rgba(201, 154, 46, 0.45); border-radius: var(--radius);
-      padding: 18px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
-    }
-    .visual-tile {
-      position: relative; min-height: 112px; border-radius: 12px; padding: 14px;
-      border-right: 4px solid var(--gold); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; background: var(--navy-2);
-    }
-    .visual-tile.img-sea { background: linear-gradient(180deg, rgba(10, 25, 47, 0.35), rgba(10, 25, 47, 0.92)), url('assets/cargo-ship.jpg') center/cover; }
-    .visual-tile.img-land { background: linear-gradient(180deg, rgba(10, 25, 47, 0.35), rgba(10, 25, 47, 0.92)), url('assets/truck-container.jpg') center/cover; }
-    .visual-tile.img-inspect { background: linear-gradient(180deg, rgba(10, 25, 47, 0.35), rgba(10, 25, 47, 0.92)), url('assets/inspector-warehouse.jpg') center/cover; }
-    .visual-tile.img-port { background: linear-gradient(180deg, rgba(10, 25, 47, 0.35), rgba(10, 25, 47, 0.92)), url('assets/port-containers.jpg') center/cover; }
-    .visual-tile strong { color: var(--gold-light); font-size: 1rem; margin-bottom: 3px; }
-    .visual-tile span { font-size: 0.83rem; color: #eef3fa; }
-    main { padding: 36px 0 64px; display: flex; flex-direction: column; gap: 28px; }
-    .section-card {
-      position: relative; background: var(--card); border-radius: var(--radius);
-      border: 1px solid var(--border); border-top: 5px solid var(--gold); padding: 28px; box-shadow: var(--shadow); overflow: hidden;
-    }
-    .section-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-      padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--gold);
-    }
-    .section-head h2 { font-size: 1.42rem; font-weight: 800; color: var(--navy); }
-    .section-subrow { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
-    .section-subrow p { color: var(--muted); font-size: 0.98rem; }
-    .bg-photo-section { color: #fff; border-color: rgba(201, 154, 46, 0.45); }
-    .bg-photo-section.about-bg { background: linear-gradient(120deg, rgba(10, 25, 47, 0.78), rgba(17, 34, 64, 0.70)), url('assets/inspector-warehouse.jpg') center/cover; }
-    .bg-photo-section.roadmap-bg { background: linear-gradient(120deg, rgba(10, 25, 47, 0.78), rgba(17, 34, 64, 0.70)), url('assets/cargo-ship.jpg') center/cover; }
-    .bg-photo-section .section-head { border-bottom-color: rgba(229, 190, 90, 0.45); }
-    .bg-photo-section .section-head h2 { color: var(--gold-light); }
-    .bg-photo-section p { color: #e6edf7; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    .phase-card { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(229, 190, 90, 0.35); border-top: 4px solid var(--gold); border-radius: 14px; padding: 18px; }
-    .phase-card h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
-    .phase-card ul { padding-right: 18px; color: #e4ebf5; font-size: 0.92rem; }
-    .sub-card { background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: 0 6px 18px rgba(10, 25, 47, 0.05); }
-    .bot-card {
-      background: #ffffff; border: 1px solid #d6deea; border-radius: 18px; padding: 18px;
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
-      box-shadow: 0 6px 18px rgba(10, 25, 47, 0.05); transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .bot-card:hover { transform: translateY(-2px); border-color: var(--gold); }
-    .bot-card-text h3 { color: var(--navy); font-size: 1.03rem; font-weight: 800; margin-bottom: 6px; }
-    .bot-card-text p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
-    .bot-icon-wrap {
-      position: relative; width: 54px; height: 54px; border-radius: 14px; background: var(--navy);
-      color: var(--gold-light); display: grid; place-items: center; font-size: 1.45rem; flex-shrink: 0;
-    }
-    .bot-num {
-      position: absolute; top: -8px; right: -8px; background: var(--gold); color: var(--navy);
-      font-weight: 800; font-size: 0.72rem; padding: 1px 6px; border-radius: 999px; border: 1.5px solid #fff;
-    }
-    .bot-screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
-    .bot-screen-box { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: #f8fafc; min-height: 150px; display: grid; place-items: center; }
-    .bot-screen-box img { width: 100%; height: auto; display: block; }
-    .sub-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-    .card-icon {
-      width: 36px; height: 36px; border-radius: 10px; background: var(--navy); color: var(--gold-light);
-      display: grid; place-items: center; font-size: 1.05rem; flex-shrink: 0; border: 1.5px solid var(--gold);
-    }
-    .sub-card h3 { color: var(--navy); font-size: 1.08rem; font-weight: 800; }
-    .sub-card p { color: var(--muted); font-size: 0.95rem; }
-    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-    .chip { background: #eef2f7; color: var(--navy); border: 1px solid #d5dfec; padding: 7px 14px; border-radius: 10px; font-size: 0.92rem; font-weight: 600; }
-    .quote-box { margin-top: 14px; background: var(--navy); color: var(--gold-light); padding: 12px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; }
-    .quick-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-    .contact-row-1, .contact-row-2 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
-    .contact-row-1 { margin-bottom: 12px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 16px; border-radius: 12px; font-weight: 700; text-decoration: none;
-      font-size: 0.92rem; transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    .contact-row-1 .btn, .contact-row-2 .btn { width: 100%; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-gold { background: var(--gold); color: var(--navy); }
-    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
-    .wa-float {
-      position: fixed; bottom: 20px; left: 20px; background: #25D366; color: #fff;
-      padding: 12px 18px; border-radius: 50px; font-weight: 700; text-decoration: none;
-      z-index: 999; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-    }
-    footer {
-
-  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy: #0a192f;
@@ -169,7 +42,7 @@
     header {
       position: relative;
       background:
-        linear-gradient(125deg, rgba(10, 25, 47, 0.76), rgba(17, 34, 64, 0.68)),
+        linear-gradient(125deg, rgba(10, 25, 47, 0.92), rgba(17, 34, 64, 0.86)),
         url('assets/port-containers.jpg') center/cover no-repeat;
       color: #fff;
       padding: 28px 0 68px;
@@ -301,8 +174,8 @@
     .section-subrow p { color: var(--muted); font-size: 0.98rem; }
 
     .bg-photo-section { color: #fff; border-color: rgba(201, 154, 46, 0.45); }
-    .bg-photo-section.about-bg { background: linear-gradient(120deg, rgba(10, 25, 47, 0.78), rgba(17, 34, 64, 0.70)), url('assets/inspector-warehouse.jpg') center/cover; }
-    .bg-photo-section.roadmap-bg { background: linear-gradient(120deg, rgba(10, 25, 47, 0.78), rgba(17, 34, 64, 0.70)), url('assets/cargo-ship.jpg') center/cover; }
+    .bg-photo-section.about-bg { background: linear-gradient(120deg, rgba(10, 25, 47, 0.92), rgba(17, 34, 64, 0.86)), url('assets/inspector-warehouse.jpg') center/cover; }
+    .bg-photo-section.roadmap-bg { background: linear-gradient(120deg, rgba(10, 25, 47, 0.93), rgba(17, 34, 64, 0.88)), url('assets/cargo-ship.jpg') center/cover; }
     .bg-photo-section .section-head { border-bottom-color: rgba(229, 190, 90, 0.45); }
     .bg-photo-section .section-head h2 { color: var(--gold-light); }
     .bg-photo-section p { color: #e6edf7; }
@@ -445,6 +318,249 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .contact-row-1 .btn,
+    .contact-row-2 .btn {
+      width: 100%;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+
+    footer {
+      background: linear-gradient(125deg, rgba(10, 25, 47, 0.96), rgba(17, 34, 64, 0.96)), url('assets/truck-container.jpg') center/cover;
+      color: #fff;
+      text-align: center;
+      padding: 28px 16px;
+      border-top: 4px solid var(--gold);
+      margin-top: 12px;
+    }
+
+    footer p { color: var(--gold-light); font-weight: 700; }
+    footer span { color: #dce4f0; font-size: 0.92rem; }
+
+    @media (max-width: 1120px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 1024px) { .contact-row-1, .contact-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) { .grid-4, .bot-screens, .contact-row-1, .contact-row-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body id="top">
+
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <a class="brand" href="#top">
+          <div class="logo-slot">
+            <img src="assets/logistic-group-logo.png" alt="Logistic Group Logo" />
+          </div>
+          <div>
+            <div class="brand-title">Logistic Group | لوجيستكس جروب</div>
+            <div class="brand-sub">Bridging Continents, Delivering Excellence</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero">
+          <h1>حلول جمركية ولوجستية متكاملة تحمي شحنتك وتختصر الزمن</h1>
+          <p>
+            مجموعة مصرية متخصصة في الاستشارات الجمركية وإدارة الاستيراد والتصدير من بلد المورد عبر الشحن
+            البحري والجوي والبري، مع التخليص الجمركي واستخراج الموافقات والمتابعة الكاملة قبل وأثناء وبعد
+            الشحن وحتى التسليم الآمن لمخازن المستورد.
+          </p>
+          <div class="hero-badges">
+            <span class="badge">ACID &amp; CargoX</span>
+            <span class="badge">إدارة مخاطر استباقية</span>
+            <span class="badge">تغطية بحرية وجوية وبرية وجافة</span>
+          </div>
+        </div>
+
+        <div class="portfolio-visual" aria-label="ملامح البورتوفوليو">
+          <div class="visual-tile img-port">
+            <strong>موانئ بحرية</strong>
+            <span>الإسكندرية، الدخيلة، أبو قير، السخنة، دمياط، بورسعيد</span>
+          </div>
+          <div class="visual-tile img-land">
+            <strong>مناطق وموانئ</strong>
+            <span>العامرية الحرة، الموانئ الجافة، الموانئ الجوية</span>
+          </div>
+          <div class="visual-tile img-inspect">
+            <strong>حوكمة المستندات</strong>
+            <span>تطابق الفاتورة والبوليصة والبنود قبل الشحن</span>
+          </div>
+          <div class="visual-tile img-sea">
+            <strong>حماية رأس المال</strong>
+            <span>تجنب الغرامات والرفض الرقابي والأرضيات</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="section-card bg-photo-section about-bg" id="about">
+      <div class="section-head">
+        <h2>نبذة تعريفية — Who We Are</h2>
+      </div>
+      <p>
+        نقود عمليات الاستيراد والتصدير والتخليص الجمركي في مصر منذ أكثر من 13 عاماً بأسلوب هندسي وتنظيمي
+        يقلل المفاجآت الرقابية وتكاليف الأرضيات والغرامات، مع تغطية فعلية لموانئ الإسكندرية والدخيلة وأبو قير
+        والسخنة ودمياط وبورسعيد، والمنطقة الحرة بالعامرية، والموانئ الجافة، والموانئ الجوية، وفق منهجية
+        موثقة تحمي سلاسل الإمداد وتضمن انسيابية التسليم.
+      </p>
+    </section>
+
+    <section class="grid-2">
+      <div class="section-card" id="coverage">
+        <div class="section-head">
+          <h2>⚓ الانتشار الجغرافي</h2>
+        </div>
+        <p>
+          موانئ الإسكندرية والدخيلة وأبو قير والسخنة ودمياط وبورسعيد، المنطقة الحرة بالعامرية،
+          الموانئ الجافة، والموانئ الجوية.
+        </p>
+      </div>
+
+      <div class="section-card" id="sectors">
+        <div class="section-head">
+          <h2>🧪 القطاعات المتخصصة</h2>
+        </div>
+        <div class="chips">
+          <span class="chip">إضافات الأعلاف</span>
+          <span class="chip">الكيماويات</span>
+          <span class="chip">الأدوية واللقاحات البشرية والبيطرية</span>
+          <span class="chip">الخطوط الإنتاجية</span>
+          <span class="chip">الأغذية الجافة والمعلبة</span>
+          <span class="chip">مستلزمات الإنتاج</span>
+          <span class="chip">المشاريع والمعارض</span>
+          <span class="chip">مستلزمات القطاع الحيواني والداجني</span>
+          <span class="chip">مستلزمات المزارع</span>
+          <span class="chip">المبيدات والأسمدة</span>
+          <span class="chip">الحيوانات الحية</span>
+          <span class="chip">الماكينات والمعدات (الجديد والمستعمل)</span>
+          <span class="chip">قطع الغيار</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="services">
+      <div class="section-head">
+        <h2>خدماتنا اللوجستية والجمركية</h2>
+      </div>
+      <p style="margin-bottom: 18px; color: var(--muted);">
+        نغطي دورة العمل الكاملة من مراجعة الفاتورة والبند الجمركي قبل التعاقد وحتى الاستلام النهائي وتقفيل الملف.
+      </p>
+
+      <div class="grid-3">
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <span class="card-icon">🛡️</span>
+            <h3>01 — التدقيق المسبق والتصنيف</h3>
+          </div>
+          <p>
+            مراجعة البنود الجمركية (HS) وتقدير الرسوم والمخاطر قبل إصدار الاعتماد أو الشحن، وذلك لتحديد البند
+            المناسب للسلعة المستوردة وما يترتب عليها من عروض رقابية ووصف صحيح وشامل وتحديد أفضلية الإعفاء إذا
+            لزم الأمر (سواء ناتج عن بند أو سلعة أو اتفاقية شراكة أو حق أصيل لنشاط المستورد طبقاً للقانون)، مع
+            مطابقة حازمة للقوانين والإجراءات الجمركية لتلافي خسارة العميل للمال أو الشحنة وتجنب الغرامات
+            والرسوم الإضافية التي قد تنهي سلاسل الإمداد.
+          </p>
+          <div class="quote-box">الاستشارة لا تعني بالضرورة إلا الحماية</div>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <span class="card-icon">💻</span>
+            <h3>02 — المنظومات الإلكترونية</h3>
+          </div>
+          <p>
+            متابعة تسجيل ACID، رفع ومطابقة مستندات CargoX، توحيد بيانات البوليصة والفاتورة، مع إضافة تحليل
+            كامل بأدواتنا المبتكرة لإدارة المخاطر من بداية الطلب وحتى التخزين.
+          </p>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <span class="card-icon">✅</span>
+            <h3>03 — الموافقات الرقابية</h3>
+          </div>
+          <p>
+            التنسيق الكامل مع جهات الفحص الرقابية والمعاينة وما يلزمها من موافقات مسبقة كلا حسب الصنف والنوع
+            والاستخدام.
+          </p>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <span class="card-icon">🚢</span>
+            <h3>04 — الشحن والمناطق الحرة</h3>
+          </div>
+          <p>
+            تنسيق الشحن البحري والجوي والبري الدولي والعابر والبري الداخلي في بلد التصدير وكذلك البري الداخلي
+            في بلد الاستيراد.
+          </p>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <span class="card-icon">📦</span>
+            <h3>05 — التنسيق المسبق مع المستورد والمصدر</h3>
+          </div>
+          <p>
+            تحديد آلية التنسيق مع المستورد بداية من طلب الشحنة وتنسيق المستندات اللازمة وكيفية ترتيبها داخل
+            الحاوية وتنظيمها للتمكين أثناء الإجراءات دون إتلاف الشحنة، ومراجعة المستندات وآلية الشحن المناسبة
+            وكل ما يلزم مع المصدّر.
+          </p>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <span class="card-icon">🚜</span>
+            <h3>06 — المعدات والملفات الخاصة</h3>
+          </div>
+          <p>
+            إدارة تخليص المعدات الثقيلة، الجرارات، اللوادر، خطوط الإنتاج، السيارات، والأمتعة الشخصية.
+          </p>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <span class="card-icon">📑</span>
+            <h3>07 — التقارير وتقفيل الملف</h3>
+          </div>
+          <p>
+            سجل واضح بالمصروفات الفعلية، الملاحظات الجمركية، وأرشيف المستندات للمراجعة المالية.
+          </p>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <span class="card-icon">🏛️</span>
+            <h3>08 — الجهات الرقابية</h3>
+          </div>
+          <p>متطلبات جهات الفحص وما يلزمها.</p>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <span class="card-icon">🏭</span>
+            <h3>09 — المناطق الحرة والموانئ الجافة والجوية</h3>
+          </div>
           <p>تنظيم الإيداع والتخزين وإعادة التصدير في العامرية الحرة والموانئ الجافة والجوية وفق القواعد المعتمدة.</p>
         </div>
 
@@ -471,7 +587,7 @@
       </div>
       <div class="section-subrow">
         <p>دليل عملي يضم 18 أيقونة وإيموشن دال مطابقة للبوت لتسريع الفحص الجمركي والتجاري قبل اتخاذ قرار الشحن.</p>
-        <a class="btn btn-gold" href="https://t.me" target="_blank" rel="noopener noreferrer">🚀 فتح البوت @tarrifabot</a>
+        <a class="btn btn-gold" href="https://t.me/tarrifabot" target="_blank" rel="noopener noreferrer">🚀 فتح البوت @tarrifabot</a>
       </div>
 
       <div class="grid-4">
@@ -488,7 +604,7 @@
         <div class="bot-card"><div class="bot-card-text"><h3>أسعار الصرف</h3><p>متابعة سريعة للعملات المؤثرة في تقييم الفواتير والرسوم.</p></div><div class="bot-icon-wrap"><span class="bot-num">11</span>💱</div></div>
         <div class="bot-card"><div class="bot-card-text"><h3>الحاويات والمقاسات</h3><p>مرجع سعات وأبعاد 20/40 قدم وهاي كيوب والمبردات.</p></div><div class="bot-icon-wrap"><span class="bot-num">12</span>📦</div></div>
         <div class="bot-card"><div class="bot-card-text"><h3>المواد الخطرة (IMO)</h3><p>تنبيهات التصنيف والاشتراطات الخاصة بالكيماويات والمواد الحساسة.</p></div><div class="bot-icon-wrap"><span class="bot-num">13</span>⚠️</div></div>
-        <div class="bot-card"><div class="bot-card-text"><h3>المناطق الحرة والموانئ الجافة</h3><p>قواعد الإيداع والتخزين وإعادة التصدير بالعامرية والموانئ الجافة والجوية.</p></div><div class="bot-icon-wrap"><span class="bot-num">14</span>🏭</div></div>
+        <div class="bot-card"><div class="bot-card-text"><h3>المناطق الحرة والموانئ</h3><p>قواعد الإيداع والتخزين وإعادة التصدير بالعامرية والموانئ الجافة والجوية.</p></div><div class="bot-icon-wrap"><span class="bot-num">14</span>🏭</div></div>
         <div class="bot-card"><div class="bot-card-text"><h3>المتابعة والتنسيق</h3><p>متابعة الشهادات والمستندات الخاصة بالشحن البري والبحري المشترك.</p></div><div class="bot-icon-wrap"><span class="bot-num">15</span>🚚</div></div>
         <div class="bot-card"><div class="bot-card-text"><h3>المعدات والآلات</h3><p>فحص اشتراطات الجرارات، اللوادر، الحفارات، والخطوط الإنتاجية.</p></div><div class="bot-icon-wrap"><span class="bot-num">16</span>🚜</div></div>
         <div class="bot-card"><div class="bot-card-text"><h3>السيارات والأمتعة</h3><p>إرشادات التخليص للأمتعة الشخصية والمركبات والموافقات المطلوبة.</p></div><div class="bot-icon-wrap"><span class="bot-num">17</span>🚘</div></div>
@@ -496,8 +612,8 @@
       </div>
 
       <div class="bot-screens">
-        <div class="bot-screen-box"><img src="assets/bot-screen-1.jpg" alt="Bot screen 1" /></div>
-        <div class="bot-screen-box"><img src="assets/bot-screen-2.jpg" alt="Bot screen 2" /></div>
+        <div class="bot-screen-box"><img src="assets/bot-screen-1.png" alt="Bot screen 1" /></div>
+        <div class="bot-screen-box"><img src="assets/bot-screen-2.png" alt="Bot screen 2" /></div>
       </div>
     </section>
 
@@ -533,28 +649,57 @@
 
       <div class="contact-row-1">
         <a class="btn btn-navy" href="tel:+201225670894">📞 اتصال (1): +201225670894</a>
-        <a class="btn btn-gold" href="https://wa.me" target="_blank" rel="noopener noreferrer">💬 واتساب (1): +201225670894</a>
+        <a class="btn btn-gold" href="https://wa.me/201225670894" target="_blank" rel="noopener noreferrer">💬 واتساب (1): +201225670894</a>
         <a class="btn btn-navy" href="tel:+201094038730">📞 اتصال (2): +201094038730</a>
-        <a class="btn btn-gold" href="https://wa.me" target="_blank" rel="noopener noreferrer">💬 واتساب (2): +201094038730</a>
+        <a class="btn btn-gold" href="https://wa.me/201094038730" target="_blank" rel="noopener noreferrer">💬 واتساب (2): +201094038730</a>
       </div>
 
       <div class="contact-row-2">
         <a class="btn btn-outline" href="mailto:emad@logisticscaptain.com">✉️ البريد: emad@logisticscaptain.com</a>
-        <a class="btn btn-outline" href="https://facebook.com" target="_blank" rel="noopener noreferrer">🌐 صفحة فيسبوك</a>
-        <a class="btn btn-outline" href="https://linkedin.com" target="_blank" rel="noopener noreferrer">💼 لينكدإن</a>
-        <a class="btn btn-outline" href="https://t.me" target="_blank" rel="noopener noreferrer">🤖 بوت الجمارك (@tarrifabot)</a>
+        <a class="btn btn-outline" href="https://www.facebook.com/share/1AR8D8JU2n/" target="_blank" rel="noopener noreferrer">🌐 صفحة فيسبوك</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/emad-mousaa-232268138" target="_blank" rel="noopener noreferrer">💼 لينكدإن</a>
+        <a class="btn btn-outline" href="https://t.me/tarrifabot" target="_blank" rel="noopener noreferrer">🤖 البوت (مستخدم)</a>
       </div>
     </section>
 
   </main>
 
   <footer>
-    <p>Logistics Group | لوجيستكس جروب — Alexandria, Egypt</p>
-    <span>Bridging Continents, Delivering Excellence • emad@logisticscaptain.com</span>
-    <p style="margin-top:8px;font-size:0.85rem;">جميع الحقوق والملكية الفكرية محمية بموجب القانون © 2026</p>
-  </footer>
+    <style>
+  .wa-float { position: fixed; bottom: 20px; left: 20px; background: #25D366; color: #fff; padding: 12px 18px; border-radius: 50px; font-weight: 700; text-decoration: none; z-index: 999; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+  header { background: linear-gradient(125deg, rgba(10, 25, 47, 0.72), rgba(17, 34, 64, 0.65)), url('assets/port-containers.jpg') center/cover no-repeat !important; }
+  .bg-photo-section.about-bg { background: linear-gradient(120deg, rgba(10, 25, 47, 0.75), rgba(17, 34, 64, 0.68)), url('assets/inspector-warehouse.jpg') center/cover !important; }
+  .bg-photo-section.roadmap-bg { background: linear-gradient(120deg, rgba(10, 25, 47, 0.75), rgba(17, 34, 64, 0.68)), url('assets/cargo-ship.jpg') center/cover !important; }
+  footer { background: linear-gradient(125deg, rgba(10, 25, 47, 0.78), rgba(17, 34, 64, 0.78)), url('assets/truck-container.jpg') center/cover !important; }
+</style>
+<a class="wa-float" href="https://wa.me" target="_blank" rel="noopener">💬 واتساب مباشر</a>
+<script>
+  document.head.insertAdjacentHTML('beforeend', '<meta name="description" content="حلول جمركية ولوجستية متكاملة في مصر">');
+  const s3 = document.querySelector('#services .grid-3 .sub-card:nth-child(3) p');
+  if (s3) s3.textContent = 'التنسيق الكامل مع جهات الفحص الرقابية والمعاينة وما يلزمها من موافقات مسبقة كلٌّ حسب الصنف والنوع والاستخدام.';
+  const b14 = document.querySelector('#bot-tools .grid-4 .bot-card:nth-child(14) h3');
+  if (b14) b14.textContent = 'المناطق الحرة والموانئ الجافة';
+  const cBot = document.querySelector('#contact .contact-row-2 a:last-child');
+  if (cBot) cBot.textContent = '🤖 بوت الجمارك (@tarrifabot)';
+   const ft = document.querySelector('footer');
+  if (ft) {
+    ft.innerHTML = `
+      <p>Logistics Group | لوجيستكس جروب — Alexandria, Egypt</p>
+      <span>Bridging Continents, Delivering Excellence • emad@logisticscaptain.com</span>
+      <p style="margin-top:8px;font-size:0.85rem;">جميع الحقوق والملكية الفكرية محمية بموجب القانون © 2026</p>
+    `;
+  }
+  const ab = document.querySelector('#about p');
+  if (ab) ab.outerHTML = `<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;"><img src="assets/captain-emad.jpg" alt="كابتن عماد" style="width:170px;border-radius:14px;border:3px solid #c99a2e;"><p style="flex:1;min-width:240px;">${ab.innerHTML}</p></div>`;
+  const cov = document.querySelector('#coverage p');
+  if (cov) cov.insertAdjacentHTML('afterend', '<img src="assets/egypt-ports-map.jpg" alt="خريطة الانتشار الجغرافي" style="width:100%;height:170px;object-fit:cover;border-radius:12px;margin-top:12px;border:1.5px solid #c99a2e;">');
 
-  <a class="wa-float" href="https://wa.me" target="_blank" rel="noopener noreferrer">💬 واتساب مباشر</a>
+    if (src.includes('bot-screen-1.png')) img.src = 'assets/bot-screen-1.jpg';
+    if (src.includes('bot-screen-2.png')) img.src = 'assets/bot-screen-2.jpg';
+  });
+</script>
+
+
 
 </body>
 </html>
