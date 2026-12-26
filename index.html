@@ -10,6 +10,132 @@
   <link href="https://googleapis.com" rel="stylesheet" />
   <style>
     :root {
+      --navy: #0a192f; --navy-2: #112240; --gold: #c99a2e; --gold-light: #e5be5a;
+      --bg: #eef2f6; --card: #ffffff; --text: #142033; --muted: #4b5a70;
+      --border: #d9e1ec; --radius: 18px; --shadow: 0 14px 34px rgba(10, 25, 47, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(180deg, rgba(238, 242, 246, 0.94), rgba(238, 242, 246, 0.97)), url('assets/port-containers.jpg') center/cover fixed;
+      color: var(--text); line-height: 1.78;
+    }
+    .container { width: min(1220px, 93%); margin: 0 auto; }
+    header {
+      position: relative;
+      background: linear-gradient(125deg, rgba(10, 25, 47, 0.76), rgba(17, 34, 64, 0.68)), url('assets/port-containers.jpg') center/cover no-repeat;
+      color: #fff; padding: 28px 0 68px; border-bottom: 4px solid var(--gold); overflow: hidden;
+    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: #fff; }
+    .logo-slot {
+      width: 80px; height: 80px; border-radius: 50%; background: #f3f4f6; border: 3px solid var(--gold);
+      display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); overflow: hidden; flex-shrink: 0;
+    }
+    .logo-slot img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-title { font-size: 1.48rem; font-weight: 800; }
+    .brand-sub { font-size: 0.92rem; color: var(--gold-light); }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 28px; align-items: center; }
+    .hero h1 { font-size: clamp(1.7rem, 3.2vw, 2.55rem); font-weight: 800; line-height: 1.28; margin-bottom: 14px; }
+    .hero p { color: #e4ebf5; font-size: 1.04rem; margin-bottom: 22px; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+    .badge {
+      background: rgba(10, 25, 47, 0.72); border: 1px solid rgba(229, 190, 90, 0.6);
+      color: var(--gold-light); padding: 6px 14px; border-radius: 999px; font-size: 0.9rem; font-weight: 700;
+    }
+    .portfolio-visual {
+      background: rgba(10, 25, 47, 0.76); backdrop-filter: blur(6px);
+      border: 1px solid rgba(201, 154, 46, 0.45); border-radius: var(--radius);
+      padding: 18px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    }
+    .visual-tile {
+      position: relative; min-height: 112px; border-radius: 12px; padding: 14px;
+      border-right: 4px solid var(--gold); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; background: var(--navy-2);
+    }
+    .visual-tile.img-sea { background: linear-gradient(180deg, rgba(10, 25, 47, 0.35), rgba(10, 25, 47, 0.92)), url('assets/cargo-ship.jpg') center/cover; }
+    .visual-tile.img-land { background: linear-gradient(180deg, rgba(10, 25, 47, 0.35), rgba(10, 25, 47, 0.92)), url('assets/truck-container.jpg') center/cover; }
+    .visual-tile.img-inspect { background: linear-gradient(180deg, rgba(10, 25, 47, 0.35), rgba(10, 25, 47, 0.92)), url('assets/inspector-warehouse.jpg') center/cover; }
+    .visual-tile.img-port { background: linear-gradient(180deg, rgba(10, 25, 47, 0.35), rgba(10, 25, 47, 0.92)), url('assets/port-containers.jpg') center/cover; }
+    .visual-tile strong { color: var(--gold-light); font-size: 1rem; margin-bottom: 3px; }
+    .visual-tile span { font-size: 0.83rem; color: #eef3fa; }
+    main { padding: 36px 0 64px; display: flex; flex-direction: column; gap: 28px; }
+    .section-card {
+      position: relative; background: var(--card); border-radius: var(--radius);
+      border: 1px solid var(--border); border-top: 5px solid var(--gold); padding: 28px; box-shadow: var(--shadow); overflow: hidden;
+    }
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--gold);
+    }
+    .section-head h2 { font-size: 1.42rem; font-weight: 800; color: var(--navy); }
+    .section-subrow { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+    .section-subrow p { color: var(--muted); font-size: 0.98rem; }
+    .bg-photo-section { color: #fff; border-color: rgba(201, 154, 46, 0.45); }
+    .bg-photo-section.about-bg { background: linear-gradient(120deg, rgba(10, 25, 47, 0.78), rgba(17, 34, 64, 0.70)), url('assets/inspector-warehouse.jpg') center/cover; }
+    .bg-photo-section.roadmap-bg { background: linear-gradient(120deg, rgba(10, 25, 47, 0.78), rgba(17, 34, 64, 0.70)), url('assets/cargo-ship.jpg') center/cover; }
+    .bg-photo-section .section-head { border-bottom-color: rgba(229, 190, 90, 0.45); }
+    .bg-photo-section .section-head h2 { color: var(--gold-light); }
+    .bg-photo-section p { color: #e6edf7; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .phase-card { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(229, 190, 90, 0.35); border-top: 4px solid var(--gold); border-radius: 14px; padding: 18px; }
+    .phase-card h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .phase-card ul { padding-right: 18px; color: #e4ebf5; font-size: 0.92rem; }
+    .sub-card { background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: 0 6px 18px rgba(10, 25, 47, 0.05); }
+    .bot-card {
+      background: #ffffff; border: 1px solid #d6deea; border-radius: 18px; padding: 18px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      box-shadow: 0 6px 18px rgba(10, 25, 47, 0.05); transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .bot-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .bot-card-text h3 { color: var(--navy); font-size: 1.03rem; font-weight: 800; margin-bottom: 6px; }
+    .bot-card-text p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+    .bot-icon-wrap {
+      position: relative; width: 54px; height: 54px; border-radius: 14px; background: var(--navy);
+      color: var(--gold-light); display: grid; place-items: center; font-size: 1.45rem; flex-shrink: 0;
+    }
+    .bot-num {
+      position: absolute; top: -8px; right: -8px; background: var(--gold); color: var(--navy);
+      font-weight: 800; font-size: 0.72rem; padding: 1px 6px; border-radius: 999px; border: 1.5px solid #fff;
+    }
+    .bot-screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+    .bot-screen-box { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: #f8fafc; min-height: 150px; display: grid; place-items: center; }
+    .bot-screen-box img { width: 100%; height: auto; display: block; }
+    .sub-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .card-icon {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--navy); color: var(--gold-light);
+      display: grid; place-items: center; font-size: 1.05rem; flex-shrink: 0; border: 1.5px solid var(--gold);
+    }
+    .sub-card h3 { color: var(--navy); font-size: 1.08rem; font-weight: 800; }
+    .sub-card p { color: var(--muted); font-size: 0.95rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .chip { background: #eef2f7; color: var(--navy); border: 1px solid #d5dfec; padding: 7px 14px; border-radius: 10px; font-size: 0.92rem; font-weight: 600; }
+    .quote-box { margin-top: 14px; background: var(--navy); color: var(--gold-light); padding: 12px 16px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; }
+    .quick-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .contact-row-1, .contact-row-2 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+    .contact-row-1 { margin-bottom: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 16px; border-radius: 12px; font-weight: 700; text-decoration: none;
+      font-size: 0.92rem; transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .contact-row-1 .btn, .contact-row-2 .btn { width: 100%; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+    .wa-float {
+      position: fixed; bottom: 20px; left: 20px; background: #25D366; color: #fff;
+      padding: 12px 18px; border-radius: 50px; font-weight: 700; text-decoration: none;
+      z-index: 999; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    footer {
+
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
       --navy: #0a192f;
       --navy-2: #112240;
       --gold: #c99a2e;
