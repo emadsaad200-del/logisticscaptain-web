@@ -150,6 +150,12 @@
           <span class="chip">الحيوانات الحية</span><span class="chip">الماكينات والمعدات</span>
           <span class="chip">قطع الغيار</span>
         </div>
+                <div style="margin-top: 18px; text-align: center;">
+          <button onclick="openWorkGallery()" class="btn btn-gold" style="border: none; width: 100%; padding: 12px; font-size: 0.96rem; box-shadow: 0 4px 14px rgba(201, 154, 46, 0.3);">
+            📸 شاهد لقطات حية من واقع العمل بالموانئ (+20 صورة)
+          </button>
+        </div>
+
       </div>
     </section>
 
@@ -254,5 +260,71 @@
     document.getElementById("li-btn").href = "https://linkedin.com" + "/in/emad-mousaa-232268138";
 
   </script>
+    <!-- معرض صور العمل الميداني (+20 صورة مع التكبير والتقليب) -->
+  <div id="workModal" onclick="if(event.target===this) closeWorkGallery()" style="display:none; position:fixed; inset:0; background:rgba(10,25,47,0.92); z-index:9999; padding:16px; overflow-y:auto;">
+    <div style="background:#fff; width:min(1080px, 96%); margin:20px auto; border-radius:18px; border-top:5px solid #c99a2e; padding:22px; position:relative; box-shadow:0 20px 50px rgba(0,0,0,0.5);">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #c99a2e; padding-bottom:12px; margin-bottom:16px; position:sticky; top:0; background:#fff; z-index:10;">
+        <h3 style="color:#0a192f; font-size:1.25rem; font-weight:800;">📸 أرشيف اللقطات الحية من واقع العمل بالموانئ</h3>
+        <button onclick="closeWorkGallery()" style="background:#0a192f; color:#e5be5a; border:none; width:38px; height:38px; border-radius:50%; font-size:1.1rem; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+      <p style="color:#4b5a70; font-size:0.9rem; margin-bottom:16px;">اضغط على أي صورة لتكبيرها وتصفح جميع اللقطات الميدانية.</p>
+      <div id="workGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:12px;"></div>
+    </div>
+  </div>
+
+  <!-- نافذة تكبير الصورة بملء الشاشة -->
+  <div id="lightbox" onclick="if(event.target===this) closeLightbox()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:10000; align-items:center; justify-content:center; flex-direction:column; padding:16px;">
+    <button onclick="closeLightbox()" style="position:absolute; top:20px; right:20px; background:#c99a2e; color:#0a192f; border:none; width:42px; height:42px; border-radius:50%; font-size:1.2rem; font-weight:800; cursor:pointer;">✕</button>
+    <div style="display:flex; align-items:center; gap:14px; max-width:95%;">
+      <button onclick="changePhoto(-1)" style="background:rgba(255,255,255,0.15); color:#fff; border:1px solid #c99a2e; padding:12px 16px; border-radius:12px; font-size:1.3rem; cursor:pointer;">❯</button>
+      <img id="lightboxImg" src="" alt="صورة مكبرة" style="max-height:80vh; max-width:80vw; border-radius:12px; border:2px solid #c99a2e; object-fit:contain;" />
+      <button onclick="changePhoto(1)" style="background:rgba(255,255,255,0.15); color:#fff; border:1px solid #c99a2e; padding:12px 16px; border-radius:12px; font-size:1.3rem; cursor:pointer;">❮</button>
+    </div>
+    <div id="lightboxCaption" style="color:#e5be5a; margin-top:12px; font-weight:700; font-size:0.95rem;"></div>
+  </div>
+
+  <script>
+    const totalWorkPhotos = 20; // عدّل هذا الرقم حسب عدد الصور التي سترفعها (مثلاً 20 أو 25 أو 30)
+    let currentPhoto = 1;
+    let galleryBuilt = false;
+
+    function openWorkGallery() {
+      if (!galleryBuilt) {
+        const grid = document.getElementById('workGrid');
+        for (let i = 1; i <= totalWorkPhotos; i++) {
+          const item = document.createElement('div');
+          item.style.cssText = 'border:1px solid #d9e1ec; border-radius:12px; overflow:hidden; cursor:pointer; background:#f8fafc; transition:transform 0.2s;';
+          item.innerHTML = `<img src="assets/work-${i}.jpg" loading="lazy" onerror="this.parentElement.style.display='none'" alt="لقطة عمل ${i}" style="width:100%; height:170px; object-fit:cover; display:block;" />`;
+          item.onclick = () => openLightbox(i);
+          grid.appendChild(item);
+        }
+        galleryBuilt = true;
+      }
+      document.getElementById('workModal').style.display = 'block';
+    }
+
+    function closeWorkGallery() { document.getElementById('workModal').style.display = 'none'; }
+
+    function openLightbox(index) {
+      currentPhoto = index;
+      updateLightbox();
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    function closeLightbox() { document.getElementById('lightbox').style.display = 'none'; }
+
+    function changePhoto(step) {
+      currentPhoto += step;
+      if (currentPhoto > totalWorkPhotos) currentPhoto = 1;
+      if (currentPhoto < 1) currentPhoto = totalWorkPhotos;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      document.getElementById('lightboxImg').src = `assets/work-${currentPhoto}.jpg`;
+      document.getElementById('lightboxCaption').textContent = `لقطة ميدانية رقم (${currentPhoto}) — Logistic Group`;
+    }
+  </script>
+
 </body>
 </html>
